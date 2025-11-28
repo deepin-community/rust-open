@@ -1,0 +1,19 @@
+Test-Command: /usr/share/cargo/bin/cargo-auto-test open 5.3.2 --all-targets --all-features
+Features: test-name=rust-open:@
+Depends: dh-cargo (>= 31), rustc (>= 1.62), @
+Restrictions: allow-stderr, skip-not-installable
+
+Test-Command: /usr/share/cargo/bin/cargo-auto-test open 5.3.2 --all-targets
+Features: test-name=librust-open-dev:default
+Depends: dh-cargo (>= 31), rustc (>= 1.62), @
+Restrictions: allow-stderr, skip-not-installable
+
+Test-Command: /usr/share/cargo/bin/cargo-auto-test open 5.3.2 --all-targets --no-default-features --features shellexecute-on-windows
+Features: test-name=librust-open-dev:shellexecute-on-windows
+Depends: dh-cargo (>= 31), rustc (>= 1.62), @
+Restrictions: allow-stderr, skip-not-installable
+
+Test-Command: /usr/share/cargo/bin/cargo-auto-test open 5.3.2 --all-targets --no-default-features
+Features: test-name=librust-open-dev:
+Depends: dh-cargo (>= 31), rustc (>= 1.62), @
+Restrictions: allow-stderr, skip-not-installable
